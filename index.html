@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteWallpaper</title>
+<meta name="description" content="LiteWallpaper: a tiny, free and open-source native macOS live-wallpaper player. 輕巧、免費、開源的 Mac 原生動態桌布。">
+<link rel="canonical" href="https://gary0302.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LiteWallpaper">
+<meta property="og:url" content="https://gary0302.github.io/">
+<meta property="og:title" content="LiteWallpaper">
+<meta property="og:description" content="A tiny native macOS live-wallpaper player that pauses whenever nobody can see it.">
+<meta property="og:image" content="https://gary0302.github.io/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "LiteWallpaper",
+  "alternateName": ["LiteWallpaper 動態桌布"],
+  "url": "https://gary0302.github.io/"
+}
+</script>
+<style>
+  :root { --bg: #0b0d12; --card: #151821; --border: #262a36; --text: #e8eaf0; --muted: #9aa0b0; --accent: #7aa2ff; --accent-2: #b38bff; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f7fb; --card: #fff; --border: #e3e6ee; --text: #161922; --muted: #5b6273; --accent: #3d6bff; --accent-2: #8a4dff; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Helvetica Neue", sans-serif;
+  }
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; filter: blur(80px); opacity: .55; mix-blend-mode: screen; }
+  .blob.b1 { background: #4f7cff; top: -20vmax; left: -15vmax; animation: drift1 28s ease-in-out infinite alternate; }
+  .blob.b2 { background: #a06bff; top: -10vmax; right: -20vmax; animation: drift2 34s ease-in-out infinite alternate; }
+  .blob.b3 { background: #2fd4c9; bottom: -25vmax; right: -10vmax; opacity: .3; animation: drift1 46s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { to { transform: translate(18vw, 22vh) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-22vw, 18vh) scale(.9); } }
+  @media (prefers-color-scheme: light) { .blob { mix-blend-mode: multiply; opacity: .28; } }
+  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+  main { text-align: center; padding: 48px 20px; max-width: 640px; }
+  img { width: 128px; height: 128px; border-radius: 28px; filter: drop-shadow(0 12px 32px rgba(0,0,0,.35)); }
+  h1 { font-size: clamp(36px, 6vw, 52px); margin: 16px 0 8px; letter-spacing: -0.02em; }
+  p { color: var(--muted); font-size: 18px; margin: 0 auto; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 12px; text-decoration: none;
+    font-weight: 600; border: 1px solid var(--border); color: var(--text); background: var(--card);
+  }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: none; }
+  .btn:hover { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<main>
+  <img src="/icon-192.png" alt="LiteWallpaper icon">
+  <h1>LiteWallpaper</h1>
+  <p>A tiny, native live wallpaper for your Mac — and it stops when nobody's looking.</p>
+  <p lang="zh-Hant">輕巧的 Mac 原生動態桌布，沒人看的時候自動暫停。</p>
+  <div class="cta">
+    <a class="btn primary" href="/LiteWallpaper/">LiteWallpaper →</a>
+    <a class="btn" href="https://github.com/Gary0302/LiteWallpaper">GitHub</a>
+  </div>
+</main>
+</body>
+</html>
