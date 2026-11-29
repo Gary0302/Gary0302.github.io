@@ -1,9 +1,9 @@
 # gary0302.github.io
 
-The root GitHub Pages site. Google Search reads a site's name and favicon from the root home page
-(`https://gary0302.github.io/`), not from project subpaths, so this page tells it that
-`gary0302.github.io` is **LiteWallpaper**.
+The root GitHub Pages site: Gary Yang's project index. Google Search reads the site name and favicon for
+every `gary0302.github.io/...` page from this root page, so they are deliberately personal ("Gary Yang", "G" icon)
+rather than tied to one app.
 
-The project site itself lives at <https://gary0302.github.io/LiteWallpaper/>, served from the `docs/` folder of [Gary0302/LiteWallpaper](https://github.com/Gary0302/LiteWallpaper).
+To add a project, add a card to `index.html` (icon in `projects/`).
 
 `google6be682ba96d3b1df.html` is the Google Search Console verification file. Never delete it.
