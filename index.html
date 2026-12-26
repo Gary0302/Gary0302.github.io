@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gary Yang — Projects</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Apps and side projects by Gary Yang.">
 <link rel="canonical" href="https://gary0302.github.io/">
 <meta property="og:type" content="website">
@@ -24,64 +27,67 @@
 }
 </script>
 <style>
-  :root { --bg: #0b0d12; --card: #151821; --border: #262a36; --text: #e8eaf0; --muted: #9aa0b0; --accent: #7aa2ff; }
+  :root { color-scheme: light dark; --bg: #0b0d12; --card: #151821; --border: #262a36; --text: #e8eaf0; --muted: #9aa0b0; --accent: #7aa2ff; }
   @media (prefers-color-scheme: light) {
-    :root { --bg: #f6f7fb; --card: #fff; --border: #e3e6ee; --text: #161922; --muted: #5b6273; --accent: #3d6bff; }
+    :root { --bg: #f6f7fb; --card: #fff; --border: #e3e6ee; --text: #161922; --muted: #5b6273; --accent: #2b57dc; }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); line-height: 1.6;
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   }
-  main { max-width: 720px; margin: 0 auto; padding: 72px 20px 64px; }
-  header { display: flex; align-items: center; gap: 16px; }
-  header img { width: 56px; height: 56px; border-radius: 13px; }
-  h1 { font-size: clamp(28px, 5vw, 36px); margin: 0; letter-spacing: -0.02em; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 32px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+  img { flex: none; border-radius: 13px; }
+  h1 { font-size: clamp(28px, 5vw, 36px); line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
   header p { margin: 0; color: var(--muted); }
-  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 48px 0 12px; }
   .projects { display: grid; gap: 12px; }
   .project {
-    display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 16px; text-decoration: none; color: inherit;
+    display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border); transition: border-color .15s;
   }
   .project:hover { border-color: var(--accent); }
-  .project img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
-  .project h3 { margin: 0; font-size: 17px; }
-  .project p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
-  footer a { color: var(--accent); text-decoration: none; }
+  /* A hairline, so a white icon keeps its edge on a white card. */
+  .project img { outline: 1px solid color-mix(in srgb, var(--text) 12%, transparent); outline-offset: -1px; }
+  .project h2 { margin: 0; font-size: 17px; line-height: 1.4; }
+  .project p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  footer { display: flex; gap: 24px; margin-top: 24px; font-size: 15px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 3px; }
+  footer a:not(:hover) { text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <img src="/icon-192.png" alt="">
+    <img src="/icon-192.png" width="56" height="56" alt="">
     <div>
       <h1>Gary Yang</h1>
       <p>Apps and side projects.</p>
     </div>
   </header>
 
-  <h2>Projects</h2>
   <div class="projects">
     <a class="project" href="https://litewallpaper.garyyang.in/">
-      <img src="/projects/litewallpaper.png" alt="">
+      <img src="/projects/litewallpaper.png" width="56" height="56" alt="">
       <div>
-        <h3>LiteWallpaper</h3>
+        <h2>LiteWallpaper</h2>
         <p>A tiny, native live wallpaper for macOS that pauses when nobody's looking.</p>
       </div>
     </a>
     <a class="project" href="https://litescribe.garyyang.in/">
-      <img src="/projects/litescribe.png" alt="">
+      <img src="/projects/litescribe.png" width="56" height="56" alt="">
       <div>
-        <h3>LiteScribe</h3>
+        <h2>LiteScribe</h2>
         <p>Lectures and voice notes, transcribed on your Mac with on-device Whisper.</p>
       </div>
     </a>
   </div>
 
   <footer>
-    <a href="https://garyyang.in/">garyyang.in</a> · <a href="https://github.com/Gary0302">GitHub</a>
+    <a href="https://garyyang.in/">garyyang.in</a>
+    <a href="https://github.com/Gary0302">GitHub</a>
   </footer>
 </main>
 </body>
